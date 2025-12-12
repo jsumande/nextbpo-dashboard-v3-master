@@ -1,0 +1,10 @@
+mixin sub_link(url, name)
+	li.nav-item: a(href= url, class={"font-weight-bold": name === sub_page_name}).nav-link.text-info #{name}
+
+.bg-white.py-2.mb-4.border-bottom.border-light
+	.container.d-flex.flex-row.align-items-center.justify-content-between
+		ul.nav
+			+sub_link('./tracker-tickets.html', 'Tickets')
+			+sub_link('./tracker-schedule.html', 'Schedule')
+			+sub_link('./tracker-hardware.html', 'Hardware')
+			

@@ -1,0 +1,61 @@
+extends _layout.pug
+block page
+	- var page_name = 'Assets'
+	- var sub_page_name = 'Laptops'
+block content
+
+	//- table
+	mixin row(tag_no, assigned_to, date_received, date_assigned, price, remarks)
+		tr
+			td: a(href="#"): small= tag_no
+			td: small= assigned_to
+			td: small= date_received
+			td: small= date_assigned
+			td: small ₱ #{price}
+			td: small= remarks
+			td.text-right: a(href="#", data-toggle="modal", data-target="#modal__assets--laptop__row"): i.fas.fa-external-link-square-alt.fa-lg.text-info
+
+	include ./components/sub-menu__assets.pug
+
+	.container
+		.row: .col: .card.mb-3: .card-body
+			// HEADER
+			.row.d-flex.align-items-center.mb-4
+				.col
+					.d-flex.flex-row.align-items-baseline
+						h4.display-4 #{page_name}
+						.lead.ml-2 / #{sub_page_name}
+				.col
+					//- SEARCHBAR
+					include ./components/search.pug
+							
+			// CONTENT
+			table.table.table-striped
+				thead
+					th Tag No.
+					th Assigned To
+					th Date Received
+					th Date Assigned
+					th Cost
+					th Remarks
+					th.text-right: a(href="#", data-toggle="modal", data-target="#modal__assets--laptop__new").btn.btn-sm.btn-warning.text-white: i.fas.fa-plus
+				tbody
+					+row('01254-100','Jenneez Earl Mamaraldo', 'Jan. 25, 2018', 'Jan. 25, 2018', '15,000', "I'm awesome!")
+					+row('01254-101','Veah Ranario', 'Jan. 25, 2018', 'Jan. 25, 2018', '15,000', "I'm awesome!")
+					+row('01254-102','Mitch Dinoy', 'Jan. 25, 2018', 'Jan. 25, 2018', '15,000', "I'm awesome!")
+					+row('01254-103','Xaviera Nikka Fernandez', 'Jan. 25, 2018', 'Jan. 25, 2018', '15,000', "I'm awesome!")
+					+row('01254-104','Thirdie Galedo', 'Jan. 25, 2018', 'Jan. 25, 2018', '15,000', "I'm awesome!")
+					+row('01254-105','Ramielle Rebollido', 'Jan. 25, 2018', 'Jan. 25, 2018', '15,000', "I'm awesome!")
+					+row('01254-106','Arjayzelyn Lupiba', 'Jan. 25, 2018', 'Jan. 25, 2018', '15,000', "I'm awesome!")
+					+row('01254-107','Christopher Torres', 'Jan. 25, 2018', 'Jan. 25, 2018', '15,000', "I'm awesome!")
+					+row('01254-108','Roberto Fermin', 'Jan. 25, 2018', 'Jan. 25, 2018', '15,000', "I'm awesome!")
+					+row('01254-109','Rey Franics Wagas', 'Jan. 25, 2018', 'Jan. 25, 2018', '15,000', "I'm awesome!")
+					+row('01254-110','Ernesto Violan', 'Jan. 25, 2018', 'Jan. 25, 2018', '15,000', "I'm awesome!")
+					+row('01254-120','Jayvee Sumande', 'Jan. 25, 2018', 'Jan. 25, 2018', '15,000', "I'm awesome!")
+					+row('01254-130','Kristine Mabilen', 'Jan. 25, 2018', 'Jan. 25, 2018', '15,000', "I'm awesome!")
+
+			include ./components/pagination.pug
+
+	include ./components/modal__assets--laptop__new.pug
+	include ./components/modal__assets--laptop__row.pug
+							

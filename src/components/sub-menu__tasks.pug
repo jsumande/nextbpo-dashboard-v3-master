@@ -1,0 +1,8 @@
+mixin sub_link(url, name)
+	li.nav-item: a(href= url, class={"active font-weight-bold": name === sub_page_name}).nav-link.text-info.active #{name}
+
+.bg-white.py-2.mb-4.border-bottom.border-light
+	.container.d-flex.flex-row.align-items-center.justify-content-between
+		ul.nav.invisible
+			+sub_link('./tasks-recent.html', 'All')
+			+sub_link('./tasks-completed.html', 'Completed')

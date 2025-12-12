@@ -1,0 +1,44 @@
+extends _layout.pug
+block page
+	- var page_name = 'Dashboard'
+	- var sub_page_name = 'Overview'
+block content
+
+	mixin ticket( color, number, label )
+		.card
+			.card-body.d-flex.flex-direction-row.justify-content-between.p-3
+				.icon
+					i(class= color).fas.fa-ticket-alt.fa-2x
+				.values.text-right
+					h4(class= color).d-block.m-0 #{number}
+					a(href="./tickets.html"): small.text-uppercase.text-secondary #{label}
+
+	include ./components/sub-menu__dashboard.pug
+
+	.container
+		.row.mb-4
+			//- LEFT
+			.col.pr-5
+				.row.mb-4: .col
+					.lead.mb-3 Tickets
+					.card-group
+						+ticket('text-danger', '999+', 'Overdue')
+						+ticket('text-success', '999+', 'Open')
+						+ticket('text-primary', '999+', 'Closed')
+						+ticket('text-warning', '999+', 'Borrowed')
+						
+				.row.mb-4: .col
+					.lead.mb-3 Notes
+					include ./components/notes.pug
+
+			//- RIGHT
+			.col-3
+				.lead.mb-3.text-light Time / Date
+				//- .card.mb-2: .card-body
+				//- 	.time.d-flex.flex-row.align-items-center.justify-content-center
+				//- 		.lead.mr-1(style="font-size:3em") 2:49
+				//- 		span.text-uppercase: small pm
+				//- include ./components/clock__analog.pug
+				include ./components/clocks.pug
+				include ./components/calendar.pug
+				

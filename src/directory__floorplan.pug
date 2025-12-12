@@ -1,0 +1,71 @@
+extends _layout.pug
+block page
+	- var page_name = 'Directory'
+	- var sub_page_name = 'Floor Plan'
+block content
+
+	mixin row(name, address, email, contact_no)
+		tr
+			td: a(href="#"): small= name
+			td: small= address
+			td: small= email
+			td: small= contact_no
+
+	include ./components/sub-menu__directory.pug
+
+	.container
+		.row: .col: .card.mb-3: .card-body
+			// HEADER
+			.row.d-flex.align-items-center.mb-4
+				.col
+					.d-flex.flex-row.align-items-baseline
+						h4.display-4 #{page_name}
+						.lead.ml-2 / #{sub_page_name}
+				.col
+					//- SEARCHBAR
+					include ./components/search.pug
+							
+			// CONTENT
+			table.table.table-striped
+				thead
+					th Name
+					th.text-right: a(href="#").btn.btn-sm.btn-warning.text-white: i.fas.fa-plus
+				tbody
+					tr
+						td Floor Plan Name
+						td.text-right: a(href="#"): i.fas.fa-external-link-alt
+					tr
+						td Floor Plan Name
+						td.text-right: a(href="#"): i.fas.fa-external-link-alt
+					tr
+						td Floor Plan Name
+						td.text-right: a(href="#"): i.fas.fa-external-link-alt
+					tr
+						td Floor Plan Name
+						td.text-right: a(href="#"): i.fas.fa-external-link-alt
+					tr
+						td Floor Plan Name
+						td.text-right: a(href="#"): i.fas.fa-external-link-alt
+					tr
+						td Floor Plan Name
+						td.text-right: a(href="#"): i.fas.fa-external-link-alt
+					tr
+						td Floor Plan Name
+						td.text-right: a(href="#"): i.fas.fa-external-link-alt
+					tr
+						td Floor Plan Name
+						td.text-right: a(href="#"): i.fas.fa-external-link-alt
+					tr
+						td Floor Plan Name
+						td.text-right: a(href="#"): i.fas.fa-external-link-alt
+					tr
+						td Floor Plan Name
+						td.text-right: a(href="#"): i.fas.fa-external-link-alt
+					tr
+						td Floor Plan Name
+						td.text-right: a(href="#"): i.fas.fa-external-link-alt
+					tr
+						td Floor Plan Name
+						td.text-right: a(href="#"): i.fas.fa-external-link-alt
+
+			

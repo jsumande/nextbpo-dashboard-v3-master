@@ -1,0 +1,114 @@
+#modal__assets--desktop__new.modal.fade(role="dialog")
+	.modal-dialog.modal-lg(role="document")
+		.modal-content
+			.modal-header
+				h5.m-0 New Desktop
+				button(type="button", data-dismiss="modal").close
+					span &times;
+			.modal-body
+
+				ul(role="tablist").nav.nav-tabs
+					li.nav-item
+						a(href="#new-components", data-toggle="tab", aria-controls="new-components", aria-selected="true")#new-components-tab.nav-link.active Components
+					li.nav-item
+						a(href="#new-peripherals", data-toggle="tab", aria-controls="new-peripherals", aria-selected="false")#new-peripherals-tab.nav-link Peripherals
+					li.nav-item
+						a(href="#new-software", data-toggle="tab", aria-controls="new-software", aria-selected="false")#new-software-tab.nav-link Software
+
+				.tab-content.pt-4.px-3.pb-3
+					#new-components(role="tabpanel").tab-pane.show.active
+						.form-row
+							.col.form-group
+								label Motherboard
+								input(type="text").form-control
+							.col.form-group
+								label Processor
+								input(type="text").form-control
+
+						// Memory
+						.form-row
+							.col.form-group
+								label Memory
+								input(type="text").form-control
+							.col-1.form-group.invisible
+								label.invisible +
+								a(href="#").btn.btn-sm.btn-info.mt-1: i.fas.fa-plus
+						.form-row
+							.col.form-group
+								input(type="text").form-control
+							.col-1.form-group
+								a(href="#").btn.btn-sm.btn-info.mt-1: i.fas.fa-plus
+
+						// Storage
+						.form-row
+							.col.form-group
+								label Storage
+								input(type="text").form-control
+							.col-1.form-group.invisible
+								label.invisible +
+								a(href="#").btn.btn-sm.btn-info.mt-1: i.fas.fa-plus
+						.form-row
+							.col.form-group
+								input(type="text").form-control
+							.col-1.form-group
+								a(href="#").btn.btn-sm.btn-info.mt-1: i.fas.fa-plus
+
+						.form-row
+							.col.form-group
+								label Graphics Card
+								input(type="text").form-control
+							.col.form-group
+								label Power Supply
+								input(type="text").form-control
+							.col.form-group
+								label U.P.S.
+								input(type="text").form-control
+
+					#new-peripherals(role="tabpanel").tab-pane
+						.form-row
+							.col.form-group
+								label Monitor
+								input(type="text").form-control
+							.col-1.form-group.invisible
+								label.invisible +
+								a(href="#").btn.btn-sm.btn-info.mt-1: i.fas.fa-plus
+						.form-row
+							.col.form-group
+								input(type="text").form-control
+							.col-1.form-group
+								a(href="#").btn.btn-sm.btn-info.mt-1: i.fas.fa-plus
+
+						.form-row
+							.col.form-group
+								label Keyboard
+								input(type="text").form-control
+							.col.form-group
+								label Mouse
+								input(type="text").form-control
+
+						.form-row
+							.col.form-group
+								label Headset
+								input(type="text").form-control
+							.col.form-group
+								label Webcam
+								input(type="text", placeholder="Optional").form-control
+
+					#new-software(role="tabpanel").tab-pane
+						.form-row
+							.col.form-group
+								label Operating System
+								select.form-control
+									option(selected) ---
+									option Mac
+									option Linux
+									option Windows
+							.col.form-group
+								label Product Key
+								input(type="text").form-control
+							.col.form-group
+								label S/N
+								input(type="text").form-control
+
+			.modal-footer
+				button(type="button").btn.btn-info: strong Done

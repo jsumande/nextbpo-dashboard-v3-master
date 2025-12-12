@@ -1,0 +1,43 @@
+#timeClock.accordion.mb-4
+	//- Current TIme
+	.card
+		.card-body
+			//- time
+			.d-flex.flex-row.align-items-center.justify-content-center
+				h4.display-4.mr-2 12:59
+				.lead am
+
+	//- Time Zones
+	.card
+		.card-header.p-1
+			button(type="button", style="text-decoration:none;", data-toggle="collapse", data-target="#timeZones", aria-expanded="false").btn.btn-link.collapsed Time Zones
+
+		#timeZones.collapse(data-parent="#timeClock")
+			.card-body
+				small.text-uppercase.d-block.mb-2 Add Time Zone
+				select.form-control.form-control-sm.mb-3
+					option(value="") ---
+					option(value="") UTC+8 Manila, Philippines
+					option(value="") UTC+8 Manila, Philippines
+					option(value="") UTC+8 Manila, Philippines
+					option(value="") UTC+8 Manila, Philippines
+					option(value="") UTC+8 Manila, Philippines
+					option(value="") UTC+8 Manila, Philippines
+				.time.d-block.text-center.mb-4
+					small.text-uppercase GMT+9 Tokyo, Japan
+					.d-flex.flex-row.align-items-center.justify-content-center
+						h4.display-4.m-0.mr-2 3:30
+						.lead pm
+					.d-block: a(href="#"): small.text-uppercase Remove
+				.time.d-block.text-center.mb-4
+					small.text-uppercase GMT+9 Tokyo, Japan
+					.d-flex.flex-row.align-items-center.justify-content-center
+						h4.display-4.m-0.mr-2 3:30
+						.lead pm
+					.d-block: a(href="#"): small.text-uppercase Remove
+				.time.d-block.text-center.mb-4
+					small.text-uppercase GMT+9 Tokyo, Japan
+					.d-flex.flex-row.align-items-center.justify-content-center
+						h4.display-4.m-0.mr-2 3:30
+						.lead pm
+					.d-block: a(href="#"): small.text-uppercase Remove

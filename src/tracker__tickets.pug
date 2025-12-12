@@ -1,0 +1,59 @@
+extends _layout.pug
+block page
+	- var page_name = 'Tracker'
+	- var sub_page_name = 'Tickets'
+block content
+
+	include ./components/sub-menu__tracker.pug
+	
+	.container
+		.row: .col: .card.mb-3: .card-body
+			// HEADER
+			.row.d-flex.align-items-center.mb-4
+				.col
+					.d-flex.flex-row.align-items-baseline
+						h4.display-4 #{page_name}
+						.lead.ml-2 / #{sub_page_name}
+				.col
+					//- SEARCHBAR
+					include ./components/search.pug
+               
+			// CONTENT
+			table.table.table-striped
+				thead
+					th #
+					th I.T. Staff
+					th(colspan="3").text-center Tickets
+				tbody
+					tr
+						td: strong 1
+						td: small Jennez Earl Mamarldo
+						td: small 0 Claimed
+						td: small 0 Pending
+						td: small 0 Closed
+					tr
+						td: strong 2
+						td: small Veah Ranario
+						td: small 0 Claimed
+						td: small 0 Pending
+						td: small 0 Closed
+					tr
+						td: strong 3
+						td: small Arjayzelyn Lupiba
+						td: small 0 Claimed
+						td: small 0 Pending
+						td: small 0 Closed
+					tr
+						td: strong 4
+						td: small Christopher Torres
+						td: small 0 Claimed
+						td: small 0 Pending
+						td: small 0 Closed
+					tr
+						td: strong 5
+						td: small Rendell Yap
+						td: small 0 Claimed
+						td: small 0 Pending
+						td: small 0 Closed
+                  
+		include ./components/pagination.pug

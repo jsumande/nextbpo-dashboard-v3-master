@@ -1,0 +1,90 @@
+//- Category Dropdown
+mixin staff__dropdown(src, name)
+	- var size = 32
+	a(href="#").dropdown-item.px-3
+		img(src=src, alt="", width=size, height=size).border.border-secondary.rounded-circle.mr-2
+		small.font-weight-bold= name
+
+//- Comments
+mixin comment(src, name, body)
+	li.media.mb-2
+		a(href="#"): img(src=src, alt="", width="32", height="32").rounded-circle.border.border-info.mr-2.mt-2
+		.media-body.bg-light.p-2
+			a(href="#").mr-2: small: strong #{name}
+			span.d-inline-block: small #{body}
+			
+#modal__tasks--create.modal.fade(role="dialog")
+	.modal-dialog.modal-dialog-centered(role="document")
+		.modal-content
+			.modal-header
+				//- h5.m-0 Task
+				.form-group.m-0
+					select.form-control.form-control-sm
+						option(selected) Select Category
+						option Network
+						option Software
+						option Hardware
+						option Troubleshooting
+						option Maintenance
+						option Miscellaneous
+				button(type="button", data-dismiss="modal", aria-label="Close").close: span &times;
+			.modal-body
+				.taskEditor
+				.row.mt-3
+					.col
+						//- small.text-secondary.text-uppercase.d-block.mb-2 staff
+						//- .d-flex.flex-row.align-items-center.mb-3
+						//- 	.dropdown
+						//- 		a(href="#", data-toggle="dropdown").mr-1: img(src="https://unsplash.it/301/301", alt="", width="25", height="25").rounded-circle.border.border-info
+						//- 		.dropdown-menu.mt-2
+						//- 			a(href="#").dropdown-item: strong Veah Ranario
+						//- 			a(href="#").dropdown-item: strong: small Remove from task...
+						//- 	.dropdown
+						//- 		a(href="#", data-toggle="dropdown").mr-1: img(src="https://unsplash.it/302/302", alt="", width="25", height="25").rounded-circle.border.border-info
+						//- 		.dropdown-menu.mt-2
+						//- 			a(href="#").dropdown-item: strong Arjayzelyn Lupiba
+						//- 			a(href="#").dropdown-item: strong: small Remove from task...
+						//- 	.dropdown
+						//- 		a(href="#", data-toggle="dropdown").mr-1: img(src="https://unsplash.it/303/303", alt="", width="25", height="25").rounded-circle.border.border-info
+						//- 		.dropdown-menu.mt-2
+						//- 			a(href="#").dropdown-item: strong Christopher Torres
+						//- 			a(href="#").dropdown-item: strong: small Remove from task...
+						//- 	.dropdown
+						//- 		a(href="#", data-toggle="dropdown").mr-1: img(src="https://unsplash.it/304/304", alt="", width="25", height="25").rounded-circle.border.border-info
+						//- 		.dropdown-menu.mt-2
+						//- 			a(href="#").dropdown-item: strong Rendell Yap
+						//- 			a(href="#").dropdown-item: strong: small Remove from task...
+									
+					.col-4
+						small.text-secondary.text-uppercase.d-block.mb-2 add to task
+						// STAFF
+						.dropdown
+							a(href="#", data-toggle="dropdown").btn.btn-sm.btn-secondary.text-left.d-block.mb-2
+								i.fas.fa-user.mr-2
+								strong Staff
+							.dropdown-menu
+								//- - var staff = ['Veah Ranario', 'Arjayzelyn Lupiba', 'Christopher Torres', 'Rendell Yap']
+								- var unsplash = 'https://unsplash.it/'
+								- var staff = { "Veah Ranario": unsplash+"301/301", "Arjayzelyn Lupiba": unsplash+"302/302", "Christopher Torres": unsplash+"303/303", "Rendell Yap": unsplash+"304/304" }
+								each profile_pic, name in staff
+									+staff__dropdown(profile_pic, name)
+
+						// DUE DATE
+						.dropdown
+							a(href="#", data-toggle="dropdown").btn.btn-sm.btn-secondary.text-left.d-block.mb-2
+								i.fas.fa-clock.mr-2
+								strong Due Date
+							.dropdown-menu.px-2(style="width:265px;")
+								include ../components/due-date.pug
+
+						// SAVE
+						button(type="submit").btn.btn-block.btn-info.mt-4: strong Create task
+
+			//- .modal-footer
+				//- // comment
+				//- ul.list-unstyled.w-100
+				//- 	// write comment
+				//- 	.media.mb-2
+				//- 		a(href="#"): img(src="http://unsplash.it/300/300", alt="", width="32", height="32").rounded-circle.border.border-info.mr-2.mt-1
+				//- 		.media-body
+				//- 			input(type="text", placeholder="Write your comment", style="font-size:.8em;").form-control

@@ -1,0 +1,17 @@
+#modal__reports--incident-report__generate.modal.fade(role="dialog")
+	.modal-dialog.modal-dialog-centered(role="document")
+		.modal-content
+			.modal-header
+				h5.m-0 Generate Report
+			.modal-body
+				.d-flex.justify-content-between
+					.from(style="width:225px;")
+						small.text-uppercase.text-secondary.mb-2.d-inline-block From
+						include ../components/calendar.pug
+					.to(style="width:225px;")
+						small.text-uppercase.text-secondary.mb-2.d-inline-block To
+						include ../components/calendar.pug
+			.modal-footer
+				a(href="./reports-incident-report-generated.html", target="_blank").btn.btn-info
+					i.fas.fa-cogs.mr-2
+					strong Generate

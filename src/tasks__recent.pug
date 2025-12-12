@@ -1,0 +1,68 @@
+extends _layout.pug
+block page
+	- var page_name = 'Tasks'
+	- var sub_page_name = 'All'
+block content
+
+	include ./components/sub-menu__tasks.pug
+
+	mixin task(author_profile, is_new, is_complete, category, due, comment_count, posted, target)
+		.col-6.mb-4
+			.card
+				.card-header.bg-white
+					.d-flex.align-items-center.d-block
+						a(href="#").mr-1: img(src="https://unsplash.it/301/301", alt="", width="25", height="25").rounded-circle.border.border-info
+						a(href="#").mr-1: img(src="https://unsplash.it/302/302", alt="", width="25", height="25").rounded-circle.border.border-info
+						a(href="#").mr-1: img(src="https://unsplash.it/303/303", alt="", width="25", height="25").rounded-circle.border.border-info
+						a(href="#").mr-1: img(src="https://unsplash.it/304/304", alt="", width="25", height="25").rounded-circle.border.border-info
+						span.badge.badge-success.ml-2.mt-1= is_new
+						span.badge.badge-primary.ml-2.mt-1= is_complete
+				.card-body.pt-3
+					.d-flex.flex-row.justify-content-between
+						.heading
+							a(href="#", data-toggle="modal", data-target=target).lead= category
+							.meta.text-muted.mt-1
+								.due
+									span.badge.badge-info.mt-1
+										i.fas.fa-clock.fa-sm.mr-1
+										| #{due}
+						a(href="#", style="margin-top:-45px;"): img(src=author_profile, alt="", width="50", height="50").rounded-circle.border.border-info
+				.card-footer.py-2.d-flex.flex-row.justify-content-between
+					a(href="#", data-toggle="modal", data-target=target).comments.text-muted
+						i.fas.fa-comment-alt.fa-sm
+						small &nbsp;#{comment_count} Comments
+					.posted-on.text-secondary
+						small: em Posted #{posted} ago
+						
+	.container
+		.row
+			.col
+				.card: .card-body
+					.row.d-flex.align-items-center
+						.col: h4.display-4 #{page_name}
+						.col
+							//- SEARCHBAR
+							include ./components/search.pug
+							
+		.row.mt-4
+			.col-3
+				.lead.mb-4.text-light Menu
+				ul.nav.flex-column
+					li.nav-item: a(href="#", data-toggle="modal", data-target="#modal__tasks--create").nav-link.text-muted Create New +
+					li.nav-item: a(href="#").nav-link.font-weight-bold All
+					li.nav-item: a(href="#").nav-link Completed
+					li.nav-item: a(href="#").nav-link Today
+					li.nav-item: a(href="#").nav-link Yesterday
+					li.nav-item: a(href="#").nav-link This Week
+					li.nav-item: a(href="#").nav-link This Month
+					li.nav-item: a(href="#").nav-link Older
+
+			.col
+				.lead.mb-4 Today
+				.row
+					+task('https://unsplash.it/300/300', 'New', '', 'Networking', 'Aug 16', '4', 'a decade', '#modal__tasks--expand-owned')
+					+task('https://unsplash.it/301/301', '', '', 'Troubleshooting', 'Jun 21', '4', 'a century', '#modal__tasks--expand')
+
+	include ./components/modal__tasks--create.pug
+	include ./components/modal__tasks--expand-owned.pug
+	include ./components/modal__tasks--expand.pug

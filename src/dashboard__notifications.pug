@@ -1,0 +1,45 @@
+extends _layout.pug
+block page
+	- var page_name = 'Dashboard'
+	- var sub_page_name = 'Notifications'
+block content
+
+	include ./components/sub-menu__dashboard.pug
+
+	mixin notification(img, name, activity, link, icon, duration)
+		li.list-group-item
+			.d-flex.flex-row.align-items-center
+				.user-profile-badge
+					img(src=img, alt="", width="40", height="40").rounded-circle.mr-2
+				.activity
+					a(href="#").mr-1: small.font-weight-bold= name
+					small.mr-1= activity
+						a(href="#").font-weight-bold= link
+					.d-block.text-secondary
+						i(class=icon).fas.fa-sm.mr-1
+						small: em #{duration} ago
+
+	.container
+		.row.mb-4
+			//- LEFT
+			.col.pr-5
+				.lead.mb-3 Notifications
+				ul.list-group.list-group-flush.mb-5
+					- var jebam = 'https://unsplash.it/300/300'
+					- var veah = 'https://unsplash.it/301/301'
+					- var yaj = 'https://unsplash.it/302/302'
+					- var chris = 'https://unsplash.it/303/303'
+					- var dell = 'https://unsplash.it/304/304'
+
+					+notification(veah, 'Veah Ranario', 'has added you to a task: ', '"Troubleshooting"', 'fa-clipboard-list', '53 minutes')
+					+notification(yaj, 'Arjayzelyn Lupiba', 'has added you to a task: ', '"Network"', 'fa-clipboard-list', '10 seconds')
+					+notification(dell, 'Rendell Yap', 'has added you to a task: ', '"Miscellaneous"', 'fa-clipboard-list', '2 days')
+					+notification(chris, 'Christopher Torres', 'has added you to a task: ', '"Maintenance"', 'fa-clipboard-list', 'a week')
+					+notification(veah, 'Veah Ranario', 'has added you to a task: ', '"Troubleshooting"', 'fa-clipboard-list', '53 minutes')
+					+notification(yaj, 'Arjayzelyn Lupiba', 'has added you to a task: ', '"Network"', 'fa-clipboard-list', '10 seconds')
+					+notification(dell, 'Rendell Yap', 'has added you to a task: ', '"Miscellaneous"', 'fa-clipboard-list', '2 days')
+					+notification(chris, 'Christopher Torres', 'has added you to a task: ', '"Maintenance"', 'fa-clipboard-list', 'a week')
+
+				include ./components/pagination.pug
+
+			.col-3

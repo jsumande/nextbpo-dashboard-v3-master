@@ -1,0 +1,49 @@
+extends _layout.pug
+block page
+	- var page_name = 'Tracker'
+	- var sub_page_name = 'Hardware'
+block content
+
+	include ./components/sub-menu__tracker.pug
+	
+	.container
+		.row: .col: .card.mb-3: .card-body
+			// HEADER
+			.row.d-flex.align-items-center.mb-4
+				.col
+					.d-flex.flex-row.align-items-baseline
+						h4.display-4 #{page_name}
+						.lead.ml-2 / #{sub_page_name}
+				.col
+					//- SEARCHBAR
+					include ./components/search.pug
+							
+			// CONTENT
+			table.table.table-striped
+				thead
+					th Tag No.
+					th Status
+					th Brand
+					th Type
+					th Borrowed By
+					th Date Borrowed
+					th Date Due
+				tbody
+					tr
+						td: small 1254253
+						td: small Borrowed
+						td: small A4 Tech
+						td: small Mouse
+						td: small Veah Ranario
+						td: small Jan. 15, 2041
+						td: small Jan. 15, 2042
+					tr
+						td: small 1254253
+						td: small Overdue
+						td: small A4 Tech
+						td: small Mouse
+						td: small Veah Ranario
+						td: small Jan. 15, 2041
+						td: small Jan. 15, 2042
+
+			include ./components/pagination.pug

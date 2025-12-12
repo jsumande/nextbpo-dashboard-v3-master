@@ -1,0 +1,60 @@
+mixin option(name)
+	option= name
+
+#modal__assets--laptop__new.modal.fade(role="dialog")
+	.modal-dialog.modal-lg.modal-dialog-centered(role="document")
+		.modal-content
+			.modal-header
+				h5.m-0 New Laptop
+				button(type="button", data-dismiss="modal").close
+					span &times;
+			.modal-body
+				//- .form-row.p-3
+				//- 	input(type="text", placeholder="S/N").form-control.mb-3
+				//- 	.input-group
+				//- 		input(type="text", placeholder="Brand").form-control.mb-3
+				//- 		input(type="text", placeholder="Model").form-control.mb-3
+				//- 	input(type="text", placeholder="Processor").form-control.mb-3
+				//- 	input(type="text", placeholder="Memory Capacity").form-control.mb-3
+				//- 	input(type="text", placeholder="Storage Capacity").form-control.mb-3
+				//- 	.input-group
+				//- 		input(type="text", placeholder="Operating System").form-control.mb-3
+				//- 		input(type="text", placeholder="Product Key").form-control.mb-3
+				//- 	input(type="text", placeholder="Supplier").form-control.mb-3
+				.form-row
+					.form-group.col
+						label Serial No.
+						input(type="text").form-control
+					.form-group.col
+						label Supplier
+						input(type="text").form-control
+				.form-row
+					.form-group.col
+						label Brand
+						input(type="text").form-control
+					.form-group.col
+						label Model
+						input(type="text").form-control
+				.form-row
+					.form-group.col
+						label Processor
+						input(type="text").form-control
+					.form-group.col
+						label Memory
+						input(type="text").form-control
+					.form-group.col
+						label Storage
+						input(type="text").form-control
+				.form-row
+					.form-group.col
+						label Operating System
+						input(type="text").form-control
+					.form-group.col
+						label Product Key
+						input(type="text").form-control
+					.form-group.col
+						label S/N
+						input(type="text").form-control
+
+			.modal-footer
+				button(type="button").btn.btn-info: strong Done

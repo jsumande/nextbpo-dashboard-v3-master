@@ -1,0 +1,45 @@
+extends _layout.pug
+block page
+	- var page_name = 'Assets'
+	- var sub_page_name = 'Tools'
+block content
+
+	//- table
+	mixin row(tag_no, assigned_to, date_received, date_assigned, cost, remarks)
+		tr
+			td: a(href="#"): small= tag_no
+			td: small= name
+			td: small= date_received
+			td: small= date_assigned
+			td: small ₱ #{cost}
+			td: small= remarks
+			td.text-right: a(href="#"): i.fas.fa-external-link-square-alt.fa-lg
+
+	include ./components/sub-menu__assets.pug
+
+	.container
+		.row: .col: .card.mb-3: .card-body
+			// HEADER
+			.row.d-flex.align-items-center.mb-4
+				.col
+					.d-flex.flex-row.align-items-baseline
+						h4.display-4 #{page_name}
+						.lead.ml-2 / #{sub_page_name}
+				.col
+					//- SEARCHBAR
+					include ./components/search.pug
+							
+			// CONTENT
+			table.table.table-striped
+				thead
+					th Tag No.
+					th Name
+					th Date Received
+					th Date Assigned
+					th Cost
+					th Remarks
+					th.text-right: a(href="#", data-toggle="modal", data-target="#modal__assets--tools__new").btn.btn-sm.btn-warning.text-white: i.fas.fa-plus
+				tbody
+
+	include ./components/modal__assets--tools__new.pug
+							

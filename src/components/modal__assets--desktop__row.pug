@@ -1,0 +1,109 @@
+mixin input(column, label, href, value)
+	div(class=column).form-group
+		label= label
+			a(href=href).mx-2: i.fas.fa-external-link-square-alt.fa-sm
+		input(type="text", value=value).form-control
+
+#modal__assets--desktop__row.modal.fade(role="dialog")
+	.modal-dialog.modal-lg(role="document")
+		.modal-content
+			.modal-header
+				h5.mb-0 #NBPO-DST-524
+			.modal-body
+				ul(role="tablist").nav.nav-tabs
+					li.nav-item
+						a(href="#components", data-toggle="tab", aria-controls="components", aria-selected="true")#components-tab.nav-link.active Components
+					li.nav-item
+						a(href="#peripherals", data-toggle="tab", aria-controls="peripherals", aria-selected="false")#peripherals-tab.nav-link Peripherals
+					li.nav-item
+						a(href="#software", data-toggle="tab", aria-controls="software", aria-selected="false")#software-tab.nav-link Software
+					li.nav-item
+						a(href="#resource", data-toggle="tab", aria-controls="resource", aria-selected="false")#resource-tab.nav-link Resource
+
+				.tab-content.pt-4.px-3.pb-3
+					#components(role="tabpanel").tab-pane.show.active
+						.form-row
+							+input('col', 'Motherboard', './assets-hardwares.html', 'Gigabyte AB350M Gaming 3')
+							+input('col', 'Processor', './assets-hardwares.html', 'AMD Ryzen 3 2200G')
+
+						// Memory
+						.form-row
+							+input('col', 'Memory', './assets-hardwares.html', 'HyperX 4GB')
+							.col-1.form-group.invisible
+								label.invisible +
+								a(href="#").btn.btn-sm.btn-info.mt-1: i.fas.fa-plus
+						.form-row
+							.col.form-group
+								input(type="text", value="HyperX 4GB").form-control
+							.col-1.form-group.invisible
+								a(href="#").btn.btn-sm.btn-info.mt-1: i.fas.fa-plus
+
+						// Storage
+						.form-row
+							+input('col', 'Storage', './assets-hardwares.html', 'SanDisk 128GB SSD')
+							.col-1.form-group.invisible
+								label.invisible +
+								a(href="#").btn.btn-sm.btn-info.mt-1: i.fas.fa-plus
+						.form-row
+							.col.form-group
+								input(type="text", value="Seagate 500GB HHD").form-control
+							.col-1.form-group.invisible
+								a(href="#").btn.btn-sm.btn-info.mt-1: i.fas.fa-plus
+
+						.form-row
+							+input('col', 'Graphics Card', './assets-hardwares.html', 'Nvidia GT-670 1GB')
+							+input('col', 'Power Supply', './assets-hardwares.html', 'Bosston 600W Generic')
+							+input('col', 'U.P.S.', './assets-hardwares.html', 'Ideal 700VA')
+
+					#peripherals(role="tabpanel").tab-pane
+						.form-row
+							+input('col', 'Monitor', './assets-hardwares.html', 'Aoc 15" LCD')
+							.col-1.form-group.invisible
+								label.invisible +
+								a(href="#").btn.btn-sm.btn-info.mt-1: i.fas.fa-plus
+						.form-row
+							.col.form-group
+								input(type="text", value='Acer 19" LCD' ).form-control
+							.col-1.form-group
+								a(href="#").btn.btn-sm.btn-info.mt-1: i.fas.fa-plus
+
+						.form-row
+							+input('col', 'Keyboard', './assets-hardwares.html', 'A4Tech')
+							+input('col', 'Mouse', './assets-hardwares.html', 'A4Tech')
+
+						.form-row
+							+input('col', 'Headset', './assets-hardwares.html', 'A4Tech')
+							+input('col', 'Webcam', './assets-hardwares.html', 'LG Optical Something')
+
+					#software(role="tabpanel").tab-pane
+						.form-row
+							.col.form-group
+								label Operating System
+								select.form-control
+									option ---
+									option Mac
+									option Linux
+									option(selected) Windows
+							.col.form-group
+								label Product Key
+								input(type="text").form-control
+							.col.form-group
+								label S/N
+								input(type="text").form-control
+
+					#resource(role="tabpanel").tab-pane
+						.form-row
+							.col.form-group
+								label Name
+								input(type="text", value="Jayvee R. Sumande").form-control
+							.col-3.form-group
+								label.invisible Department
+								input(type="text", value="Admin/I.T.", disabled).form-control
+							.col-3.form-group
+								label.invisible Floor
+								input(type="text", value="2nd Floor", disabled).form-control
+
+			.modal-footer
+				button(type="submit", disabled).btn.btn-primary
+					i.fas.fa-save.mr-2
+					strong Save

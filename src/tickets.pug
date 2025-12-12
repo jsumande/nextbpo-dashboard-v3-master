@@ -1,0 +1,79 @@
+extends _layout.pug
+block page
+	- var page_name = 'Tickets'
+block content
+
+	mixin row(ticket_no, status, subject, resource, owner, date_created, date_closed, dute_date)
+		tr
+			td: small: a(href="#", data-toggle="modal", data-target="#modal__prompt--view")= ticket_no
+			td: small= status
+			td: small: a(href="#", data-toggle="modal", data-target="#modal__prompt--view")= subject
+			td: small= resource
+			td: small.text-black-50= owner
+			td: small= date_created
+			td: small.text-black-50= date_closed
+			td: small= dute_date
+			td
+				a(href="#", title="View Ticket", data-toggle="modal", data-target="#modal__tickets--view").text-info.mr-2: i.fas.fa-lg.fa-external-link-square-alt
+				//- a(href="#", title="Claim Ticket", data-toggle="modal", data-target="#modal__prompt--claim").text-info: i.fas.fa-tags
+
+	.bg-white.py-2.mb-4.border-bottom.border-light
+		.container.d-flex.flex-row.align-items-center.justify-content-between
+			ul.nav.invisible
+				li.nav-item: a(href="#").nav-link.active
+					| Link
+					
+	.container
+		.row
+			.col
+				.card: .card-body
+					.row.d-flex.align-items-center.mb-4
+						.col: h4.display-4 #{page_name}
+						.col-6
+							//- SEARCHBAR
+							include ./components/tickets__advance-search.pug
+									
+					table.table.table-striped
+						thead
+							th Ticket No.
+							th
+								a(href="#", data-toggle="dropdown").dropdown Status &nbsp;
+									i.fas.fa-caret-down
+									.dropdown-menu
+										a(href="#").dropdown-item: small All
+										a(href="#").dropdown-item: small Open
+										a(href="#").dropdown-item: small Closed
+										a(href="#").dropdown-item: small Borrowed
+										a(href="#").dropdown-item: small Overdue
+							th Subject
+							th Initiator
+							th Owner
+							th
+								a(href="#") Date Created &nbsp;
+									i.fas.fa-sort
+							th
+								a(href="#") Date Closed &nbsp;
+									i.fas.fa-sort
+							th(colspan="2")
+								a(href="#") Due Date &nbsp;
+									i.fas.fa-sort
+						tbody
+							+row('10011','Open','Technical Issue','Jayvee Sumande','N/A','Jan. 15, 2018','N/A','Jan. 16, 2018')
+							+row('10011','Open','Problema sa puso','Raymund Nadela','N/A','Jan. 15, 2018','N/A','Jan. 16, 2018')
+							+row('10011','Open','Peripheral Issue','Kristine Mabilen','N/A','Jan. 15, 2018','N/A','Jan. 16, 2018')
+							+row('10011','Open','Hardware Issue','Raymart Alcantara','N/A','Jan. 15, 2018','N/A','Jan. 16, 2018')
+							+row('10011','Open','My PC is nag kamang','Mark Dave Manansala','N/A','Jan. 15, 2018','N/A','Jan. 16, 2018')
+							+row('10011','Open','Huehuehuehuehuehue','Melvin Basco','N/A','Jan. 15, 2018','N/A','Jan. 16, 2018')
+							+row('10011','Open','Technical Issue','Sherry Anne Raymundo','N/A','Jan. 15, 2018','N/A','Jan. 16, 2018')
+							+row('10011','Open','Technical Issue','Veah Ranario','N/A','Jan. 15, 2018','N/A','Jan. 16, 2018')
+							+row('10011','Open','Technical Issue','Arjayzelyn Lupiba','N/A','Jan. 15, 2018','N/A','Jan. 16, 2018')
+							+row('10011','Open','Pangkabuhayang swak','Ray Francis Wagas','Jenneez Earl','Jan. 15, 2018','N/A','Jan. 16, 2018')
+							+row('10011','Open','Technical Issue','Jayvee Sumande','Jenneez Earl','Jan. 15, 2018','N/A','Jan. 16, 2018')
+							+row('10011','Open','Technical Issue','Jayvee Sumande','Jenneez Earl','Jan. 15, 2018','N/A','Jan. 16, 2018')
+							+row('10011','Open','Technical Issue','Joven Ray Oclementisima','Arjayzelyn','Jan. 15, 2018','N/A','Jan. 16, 2018')
+
+					include ./components/pagination.pug
+
+	include ./components/modal__tickets--view.pug
+	include ./components/modal__tickets--advanced-search.pug
+	

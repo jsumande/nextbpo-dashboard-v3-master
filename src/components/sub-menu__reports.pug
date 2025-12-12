@@ -1,0 +1,11 @@
+mixin sub_link(url, name)
+	li.nav-item: a(href= url, class={"active font-weight-bold": name === sub_page_name}).nav-link.text-info.active #{name}
+
+.bg-white.py-2.mb-4.border-bottom.border-light
+	.container.d-flex.flex-row.align-items-center.justify-content-between
+		ul.nav
+			+sub_link('./reports-utility.html', 'Utility')
+			+sub_link('./reports-bandwidth-utilization.html', 'Bandwidth')
+			+sub_link('./reports-assets.html', 'Assets')
+			+sub_link('./reports-incident-report.html', 'Incident Report')
+			

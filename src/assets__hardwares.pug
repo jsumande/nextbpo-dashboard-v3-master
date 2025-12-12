@@ -1,0 +1,56 @@
+extends _layout.pug
+block page
+	- var page_name = 'Assets'
+	- var sub_page_name = 'Components'
+block content
+
+	//- table
+	mixin row(tag_no, brand, type, date_received, date_assigned, cost, remarks)
+		tr
+			td: a(href="#"): small= tag_no
+			td: small= brand
+			td: small= type
+			td: small= date_received
+			td: small= date_assigned
+			td: small ₱ #{cost}
+			td: small= remarks
+			td.text-right: a(href="#", data-toggle="modal", data-target="#modal__assets--hardware__row"): i.fas.fa-external-link-square-alt.fa-lg.text-info
+
+	include ./components/sub-menu__assets.pug
+
+	.container
+		.row: .col: .card.mb-3: .card-body
+			// HEADER
+			.row.d-flex.align-items-center.mb-4
+				.col
+					.d-flex.flex-row.align-items-baseline
+						h4.display-4 #{page_name}
+						.lead.ml-2 / #{sub_page_name}
+				.col
+					//- SEARCHBAR
+					include ./components/search.pug
+							
+			// CONTENT
+			table.table.table-striped
+				thead
+					th Tag No.
+					th Brand
+					th Type
+					th: a(href="#") Date Received &nbsp;
+						i.fas.fa-sort
+					th: a(href="#") Date Assigned &nbsp;
+						i.fas.fa-sort
+					th Cost
+					th Remarks
+					th.text-right: a(href="#", data-toggle="modal", data-target="#modal__assets--hardware__new").btn.btn-sm.btn-warning.text-white: i.fas.fa-plus
+				tbody
+					+row('1425-101', 'Gigabyte', 'Motherboard', 'Jan. 25, 2018', 'Jan. 25, 2018', '2,500', 'A very nice!')
+					+row('1425-102', 'Kingston', 'Memory', 'Jan. 25, 2018', 'Jan. 25, 2018', '2,500', 'A very nice!')
+					+row('1425-103', 'A4 Tech', 'Headphone', 'Jan. 25, 2018', 'Jan. 25, 2018', '2,500', 'A very nice!')
+					+row('1425-104', 'A4 Tech', 'Mouse', 'Jan. 25, 2018', 'Jan. 25, 2018', '2,500', 'A very nice!')
+
+			include ./components/pagination.pug
+
+	include ./components/modal__assets--hardware__new.pug
+	include ./components/modal__assets--hardware__row.pug
+	

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+html(lang="en")
+	head
+		meta(charset="UTF-8")
+		meta(name="viewport", content="width=device-width, initial-scale=1.0")
+		meta(http-equiv="X-UA-Compatible", content="ie=edge")
+		title NBPO - Login
+		link(rel="stylesheet", href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css")
+		link(rel="stylesheet", href="https://use.fontawesome.com/releases/v5.4.1/css/all.css")
+		link(rel="stylesheet", href="./css/particles.css")
+		link(rel="stylesheet", href="./css/login.css")
+
+	body
+
+		#particles-js
+		.nbpo__login
+			.container-fluid
+				.row
+					.col-4.offset-lg-4.pt-5.px-5
+						.card.mt-5
+							.card-header.py-2.text-uppercase(style="letter-spacing:1px;")
+								strong Login
+							.card-body
+								// LOGO
+								.text-center.my-4
+									img(src="./img/logo.png", alt="", width="125px;").mb-4
+								//- .text-center.mt-4.mb-5: i.fab.fa-neos.fa-3x
+								.mx-4
+									form(action="").form.mb-5
+										.form-group
+											input(type="text", placeholder="Email" autofocus).form-control
+										.form-group
+											input(type="password", placeholder="Password").form-control
+										a(href="./dashboard-overview.html").btn.btn-block.btn-info Let's go
+												
+		script(src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js")
+		script(src="./js/particles.js")

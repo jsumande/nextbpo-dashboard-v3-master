@@ -1,0 +1,17 @@
+mixin note(body)
+	#note.card
+		.card-header.bg-white.px-2.py-1.d-flex.flex-row.justify-content-between
+			.left
+				a(href="#")#new_note: i.fas.fa-plus.fa-sm
+			a(href="#", data-toggle="modal", data-target="#modal__prompt", title="Delete this note"): i.fas.fa-trash.fa-sm
+		.noteEditor.card-body.text-dark.p-0: small #{body}
+
+.card-columns
+	+note('Vitae, temporibus. Nisi quia ipsa eum fugit sapiente voluptates illum tempora?')
+	+note('Debitis corrupti voluptatum corporis incidunt perspiciatis reiciendis quaerat cumque minima voluptatibus ducimus.')
+	+note('Voluptate animi repudiandae ratione asperiores quaerat deleniti sequi molestiae atque!')
+	+note('Maxime deleniti voluptatem soluta repudiandae')
+	+note('Temporibus deserunt iusto perspiciatis inventore quos. Odit ad nihil qui enim.')
+	+note('Explicabo nihil obcaecati tempore placeat alias iure dignissimos modi quia.')
+	+note('Necessitatibus blanditiis magni sequi dignissimos!')
+	+note('Explicabo nihil obcaecati tempore placeat alias iure dignissimos modi quia.')

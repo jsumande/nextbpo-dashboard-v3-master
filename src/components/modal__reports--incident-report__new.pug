@@ -1,0 +1,35 @@
+#modal__reports--incident-report__new.modal.fade(role="dialog")
+	.modal-dialog.modal-dialog-centered(role="document")
+		.modal-content
+			.modal-header
+				h5.m-0 New Incident Report
+				button(type="button", data-dismiss="modal").close
+					span &times;
+			.modal-body
+				.form-row
+					.col-10.form-group
+						input(type="text", placeholder="Project").form-control
+					.col.form-group
+						.dropdown
+							a(href="#", data-toggle="dropdown").btn.btn-secondary.text-left
+								i.fas.fa-clock
+								span &nbsp;|&nbsp;
+								i.fas.fa-calendar-check
+								//- strong Date &amp; Time
+							.dropdown-menu.px-2(style="width:265px;")
+								include ../components/due-date.pug
+
+				.form-group
+					textarea(name="", cols="30", rows="10", placeholder="Details").form-control
+					
+				.form-check.mb-2
+					input(type="checkbox" checked)#actionDone.form-check-input.mt-1
+					label(for="actionDone").form-check-label Action Done
+
+				.form-row
+					textarea(name="", cols="30", rows="5").form-control
+
+			.modal-footer
+				button(type="button").btn.btn-info
+					i.fas.fa-save.mr-2
+					strong Save

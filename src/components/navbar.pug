@@ -1,0 +1,52 @@
+mixin notification(link)
+	a(href=link, style="white-space:normal;").dropdown-item.px-3.py-2
+		.d-flex.flex-row.justify-content-start.align-items-center
+			.user-profile-pic
+				img(src="https://unsplash.it/301/301", alt="", width="42", height="42").rounded-circle.mr-2
+			.notification-details
+				small
+					strong.text-primary Veah Ranario 
+					span has added you to task 
+					strong.text-primary "Troubleshooting"
+				.d-block.text-secondary
+					i.fas.fa-sm.fa-clipboard-list
+					small: em &nbsp;53 minutes ago
+	.dropdown-divider.m-0
+
+nav.navbar.navbar-expand-lg.navbar-dark.bg-dark.p-2
+	.container
+		// LEFT
+		ul.navbar-nav.d-flex.flex-row.mr-auto.d-none
+			li.nav-item
+				a(href="./dashboard-overview.html").btn.btn-sm.btn-secondary.mr-1
+					i.fas.fa-home
+
+		// RIGHT
+		ul.navbar-nav.d-flex.flex-row.ml-auto.d-none.align-items-center
+			//- li.nav-item
+			//- 	a(href="#").btn.btn-sm.btn-secondary.ml-1
+			//- 		i.fas.fa-plus
+			li.nav-item.ml-1
+				.dropdown
+					a(href="#", data-toggle="dropdown").btn.btn-sm.btn-danger.ml-1: i.far.fa-bell
+					.dropdown-menu.dropdown-menu-right(style="width:425px;")
+						.dropdown-header.px-3.pt-0.text-uppercase: small: <strong>notifications</strong>
+						.dropdown-divider.m-0
+						//- notification list
+						+notification('./tasks-recent.html')
+						+notification('./tasks-recent.html')
+						+notification('./tasks-recent.html')
+						+notification('./tasks-recent.html')
+						+notification('./tasks-recent.html')
+						+notification('./tasks-recent.html')
+						+notification('./tasks-recent.html')
+						a(href="./dashboard-notifications.html").dropdown-header.text-uppercase.text-center.pb-0: small: strong see all
+			li.nav-item.ml-1
+				.dropdown
+					a(href="#", data-toggle="dropdown").ml-1: img(src="https://unsplash.it/300/300", alt="", width="30", height="30").rounded-circle.border.border-white
+					.dropdown-menu.dropdown-menu-right
+						.dropdown-header.text-uppercase: small: strong profile
+						a(href="#").dropdown-item: h5 Jenneez Earl
+						a(href="#").dropdown-item Settings
+						.dropdown-divider
+						a(href="./").dropdown-item Logout

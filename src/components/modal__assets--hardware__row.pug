@@ -1,0 +1,51 @@
+#modal__assets--hardware__row.modal.fade(role="dialog")
+	.modal-dialog.modal-dialog-centered(role="document")
+		.modal-content
+			.modal-header
+				h5.m-0 #NBPO-HW-152
+				button(type="button", data-dismiss="modal").close
+					span &times;
+			.modal-body
+				.form-row
+					.form-group.col
+						label S/N
+						input(type="text", value="142-2452-14253").form-control
+					.form-group.col
+						label Type
+						select.form-control
+							option ---
+							option(selected) Motherboard
+							option Processor
+							option Storage
+							option Memory
+							option Graphics Card
+							option Power Supply
+							option U.P.S.
+							option Monitor
+							option Keyboard
+							option Mouse
+							option Headset
+							option Webcam
+
+				.form-row
+					.form-group.col
+						label Brand
+						input(type="text", value="Gigabyte").form-control
+					.form-group.col
+						label Model
+						input(type="text", value="AB350M Gaming 3").form-control
+				.form-group
+					label Supplier
+					input(type="text", value="JOYO Marketing").form-control
+				.form-row
+					.form-group.col
+						label Date Assigned
+						input(type="date", value="04/28/2018").form-control
+					.form-group.col
+						label Date Received
+						input(type="date", value="04/28/2018").form-control
+
+			.modal-footer
+				button(type="submit", disabled).btn.btn-info
+					i.fas.fa-save.mr-1
+					strong Save

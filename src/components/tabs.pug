@@ -1,0 +1,19 @@
+mixin tab(url, icon, name)
+	li.nav-item
+		a(
+			href=url
+			class= {"active text-info": name === page_name}
+		).nav-link.text-white
+			i(class=icon).fas &nbsp;
+			| #{name}
+
+.bg-info.pt-5.px-2
+	.container
+		ul.nav.nav-tabs
+			+tab('./dashboard-overview.html', 'fa-columns', 'Dashboard')
+			+tab('./assets-desktops.html', 'fa-tags', 'Assets')
+			+tab('./tickets.html', 'fa-ticket-alt', 'Tickets')
+			+tab('./tasks-recent.html', 'fa-clipboard-list', 'Tasks')
+			+tab('./tracker-tickets.html', 'fa-compass', 'Tracker')
+			+tab('./directory-staff.html', 'fa-sitemap', 'Directory')
+			+tab('./reports-utility.html', 'fa-clipboard', 'Reports')

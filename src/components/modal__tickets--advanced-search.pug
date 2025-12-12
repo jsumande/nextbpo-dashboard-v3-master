@@ -1,0 +1,53 @@
+#modal__advanced-search.modal.fade(role="dialog")
+	.modal-dialog.modal-dialog-centered(role="document")
+		.modal-content
+			.modal-header
+				h5.m-0 Advanced Search
+				button(type="button", data-dismiss="modal").close
+					span &times;
+			.modal-body
+
+				//- 
+					Search Options
+					1. Status (Open, Close, Borrowed, Overdue)
+					2. Claimant/Assigned To/Owner
+					3. Date Closed
+				
+				#advanced-search.accordion
+					//- Status
+					small.text-uppercase.d-block.mb-3 Status
+					.form-group.mb-4
+						.form-check.form-check-inline
+							input(type="checkbox", value="1")#open.form-check-input
+							label(for="open").form-check-label Open
+						.form-check.form-check-inline
+							input(type="checkbox", value="1")#closed.form-check-input
+							label(for="closed").form-check-label Closed
+						.form-check.form-check-inline
+							input(type="checkbox", value="1")#borrowed.form-check-input
+							label(for="borrowed").form-check-label Borrowed
+						.form-check.form-check-inline
+							input(type="checkbox", value="1")#overdue.form-check-input
+							label(for="overdue").form-check-label Overdue
+							
+					.form-row.mb-4
+						.col
+							//- Claimant/Assigned To/Owner
+							small.text-uppercase.d-block.mb-3 Claimed By
+							select.form-control
+								option(value="0") ---
+								option(value="1") Jenneez Earl Mamaradlo
+								option(value="2") Veah Ranario
+								option(value="3") Arjayzelyn Lupiba
+								option(value="4") Christopher Torres
+								option(value="5") Rendell Yap
+
+						.col
+							//- Date Closed
+							small.text-uppercase.d-block.mb-3 Date Closed
+							input(type="date").form-control
+
+			.modal-footer
+				button(type="button").btn.btn-info
+					strong Find
+					i.fas.fa-search.ml-2

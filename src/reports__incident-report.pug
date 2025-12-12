@@ -1,0 +1,67 @@
+extends _layout.pug
+block page
+	- var page_name = 'Reports'
+	- var sub_page_name = 'Incident Report'
+block content
+
+	include ./components/sub-menu__reports.pug
+
+	.container
+		.row: .col: .card.mb-3: .card-body
+			// HEADER
+			.row.d-flex.align-items-center.mb-4
+				.col
+					.d-flex.flex-row.align-items-baseline
+						h4.display-4 #{page_name}
+						.lead.ml-2 / #{sub_page_name}
+				.col
+					//- SEARCHBAR
+					.input-group.input-group-lg
+						input(type="text", placeholder="Search for...").form-control
+						.input-group-append
+							//- button(type="submit", data-toggle="modal", data-target="#modal__advanced-search").btn.btn-outline-info: i.fas.fa-cog
+							button(type="submit").btn.btn-info: i.fas.fa-search
+
+			// TABLE
+			table.table.table-striped
+				thead
+					th Date &amp; Time
+					th Details
+					th Reported By
+					th Project(s)
+					//- th Action Done
+					th.text-right
+						a(href="#", data-toggle="modal", data-target="#modal__reports--incident-report__new").btn.btn-sm.btn-warning.text-white.mr-2: i.fas.fa-plus
+						a(href="#", data-toggle="modal", data-target="#modal__reports--incident-report__generate").btn.btn-sm.btn-warning.text-white: i.fas.fa-clipboard
+				tbody
+					mixin tr(date, time, details, reported_by, affected_users, action_done, action_done_by)
+						tr
+							td: small June 04, 2013 @ 5:55am
+							td
+								small(style="max-width:200px;").d-inline-block.text-truncate headset of mark ferniz iDiG (headset) HD004b -malfunction mic &amp; can't hear anything
+							td
+								a(href="#").text-info
+									img(src="https://unsplash.it/310/310", width="20", height="20").rounded-circle.mr-2.border.border-info
+									small: strong Sweet Caramel
+							td
+								a(href="#").badge.badge-info.mr-1 IDIG
+								a(href="#").badge.badge-info.mr-1 Callista
+							//- td: small See all network devices under PLDC all is working fine &mdash; after 2-3 seconds connection came back
+							td.text-right: a(href="#", data-toggle="modal", data-target=""): i.fas.fa-external-link-square-alt.fa-lg.text-info
+
+					+tr()
+					+tr()
+					+tr()
+					+tr()
+					+tr()
+					+tr()
+					+tr()
+					+tr()
+					+tr()
+					+tr()
+					+tr()
+					+tr()
+
+		include ./components/pagination.pug
+		include ./components/modal__reports--incident-report__new.pug
+		include ./components/modal__reports--incident-report__generate.pug

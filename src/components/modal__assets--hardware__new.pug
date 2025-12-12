@@ -1,0 +1,48 @@
+#modal__assets--hardware__new.modal.fade(role="dialog")
+	.modal-dialog.modal-dialog-centered(role="document")
+		.modal-content
+			.modal-header
+				h5.m-0 New Component
+				button(type="button", data-dismiss="modal").close
+					span &times;
+			.modal-body
+				.form-row
+					.form-group.col
+						label S/N
+						input(type="text").form-control
+					.form-group.col
+						label Type
+						select.form-control
+							option(selected) ---
+							option Motherboard
+							option Processor
+							option Storage
+							option Memory
+							option Graphics Card
+							option Power Supply
+							option U.P.S.
+							option Monitor
+							option Keyboard
+							option Mouse
+							option Headset
+							option Webcam
+				.form-row
+					.form-group.col
+						label Brand
+						input(type="text").form-control
+					.form-group.col
+						label Model
+						input(type="text").form-control
+				.form-group
+					label Supplier
+					input(type="text").form-control
+				.form-row
+					.form-group.col
+						label Date Assigned
+						input(type="date").form-control
+					.form-group.col
+						label Date Received
+						input(type="date").form-control
+
+			.modal-footer
+				button(type="submit").btn.btn-info: strong Done
